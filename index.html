@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Uddipta 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top left, #ff6bcb, #f8a5ff, #b2fefa, #ffe29f);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            cursor: crosshair;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .story-container {
+            text-align: center;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .story-slide.active {
+            opacity: 1;
+        }
+
+        .birthday-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .character {
+            font-size: 120px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 20px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            max-width: 400px;
+            line-height: 1.4;
+            backdrop-filter: blur(6px);
+        }
+
+        .gallery-container {
+            perspective: 1200px;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .gallery-container.show {
+            opacity: 1;
+        }
+
+        .carousel {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear;
+            transform: rotateX(-25deg) rotateY(0deg);
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateX(-25deg) rotateY(0deg); }
+            100% { transform: rotateX(-25deg) rotateY(360deg); }
+        }
+
+        .photo {
+            position: absolute;
+            width: 160px;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            padding: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 82%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .photo-label {
+            text-align: center;
+            padding: 6px;
+            font-size: 11px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .photo:nth-child(1) { transform: rotateY(0deg) translateZ(280px); }
+        .photo:nth-child(2) { transform: rotateY(45deg) translateZ(280px); }
+        .photo:nth-child(3) { transform: rotateY(90deg) translateZ(280px); }
+        .photo:nth-child(4) { transform: rotateY(135deg) translateZ(280px); }
+        .photo:nth-child(5) { transform: rotateY(180deg) translateZ(280px); }
+        .photo:nth-child(6) { transform: rotateY(225deg) translateZ(280px); }
+        .photo:nth-child(7) { transform: rotateY(270deg) translateZ(280px); }
+        .photo:nth-child(8) { transform: rotateY(315deg) translateZ(280px); }
+
+        .center-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(25deg);
+            text-align: center;
+            z-index: 10;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+            font-family: 'Comic Sans MS', cursive;
+            animation: pulse 2s ease-in-out infinite alternate;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        @keyframes pulse {
+            from { transform: translate(-50%, -50%) rotateX(25deg) scale(1); }
+            to { transform: translate(-50%, -50%) rotateX(25deg) scale(1.05); }
+        }
+
+        .navigation-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            text-align: center;
+            animation: fadeInOut 2s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 🎈 Floating Balloons */
+        #balloon-container {
+            position: fixed;
+            bottom: -150px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.7), var(--color));
+            box-shadow: inset -5px -10px 15px rgba(0,0,0,0.1);
+            animation: floatUp linear forwards;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: rgba(255,255,255,0.6);
+            left: 50%;
+            bottom: -60px;
+            transform: translateX(-50%);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div id="balloon-container"></div>
+
+    <div class="story-container" id="storyContainer">
+        <div class="story-slide active" id="slide1">
+            <div class="birthday-title">Happy Birthday, Uddipta!</div>
+            <div class="character">🐼🧁</div>
+            <div class="message-box">Do you know what makes today extra special?</div>
+        </div>
+
+        <div class="story-slide" id="slide2">
+            <div class="birthday-title">Happy Birthday, Uddipta!</div>
+            <div class="character">🤍🧸</div>
+            <div class="message-box">It’s your birthday! 🎂<br>And I felt like celebrating YOU today 💖</div>
+        </div>
+
+        <div class="story-slide" id="slide3">
+            <div class="gallery-container" id="galleryContainer">
+                <div class="carousel" id="carousel">
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.47.jpeg"><div class="photo-label">Memories</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.48.jpeg"><div class="photo-label">Joy</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.48 (1).jpeg"><div class="photo-label">Smiles</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.50.jpeg"><div class="photo-label">Laughter</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.50 (1).jpeg"><div class="photo-label">Shine</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.51.jpeg"><div class="photo-label">Happiness</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.51 (1).jpeg"><div class="photo-label">Love</div></div>
+                    <div class="photo"><img src="images/WhatsApp Image 2025-10-05 at 09.38.51 (2).jpeg"><div class="photo-label">Forever</div></div>
+
+                    <div class="center-message">
+                        <span>🎉 Happy Birthday Uddipta 🎉</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-hint" id="navigationHint">Click anywhere to continue...</div>
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.story-slide');
+            const progress = document.getElementById('progress');
+            slides.forEach((s, i) => s.classList.toggle('active', i === index));
+            progress.style.width = ((index + 1) / totalSlides) * 100 + '%';
+            if (index === 2) {
+                setTimeout(() => document.getElementById('galleryContainer').classList.add('show'), 500);
+                document.getElementById('navigationHint').style.display = 'none';
+            } else {
+                document.getElementById('navigationHint').style.display = 'block';
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            } else {
+                createBurst(e.clientX, e.clientY);
+            }
+        });
+
+        showSlide(0);
+
+        // 🎶 Background Music
+        const music = new Audio("music/happy-birthday.mp3");
+        music.loop = true;
+        music.volume = 0.5;
+        music.play().catch(() => {
+            document.body.addEventListener("click", () => music.play(), { once: true });
+        });
+
+        // 🎉 Confetti + Sparkle Trail
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confetti = [];
+
+        function addConfettiPiece(x, y, burst = false) {
+            for (let i = 0; i < (burst ? 40 : 5); i++) {
+                confetti.push({
+                    x: x || Math.random() * canvas.width,
+                    y: y || Math.random() * canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: `hsl(${Math.random() * 360}, 90%, 70%)`,
+                    speed: Math.random() * 3 + 1,
+                    tilt: Math.random() * 10,
+                    tiltAngle: Math.random() * Math.PI,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.5) * 8
+                });
+            }
+        }
+
+        for (let i = 0; i < 100; i++) addConfettiPiece();
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach(p => {
+                ctx.beginPath();
+                ctx.fillStyle = p.color;
+                ctx.ellipse(p.x, p.y, p.size, p.size / 2, p.tilt, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+
+        function updateConfetti() {
+            confetti.forEach(p => {
+                p.y += p.speed;
+                p.x += p.vx * 0.2;
+                p.vy += 0.1;
+                p.tiltAngle += 0.05;
+                if (p.y > canvas.height) p.y = -10;
+            });
+        }
+
+        function animate() {
+            drawConfetti();
+            updateConfetti();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function createBurst(x, y) {
+            addConfettiPiece(x, y, true);
+        }
+
+        // ✨ Sparkle trail effect
+        document.addEventListener("mousemove", (e) => {
+            addConfettiPiece(e.clientX, e.clientY, false);
+        });
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // 🎈 Floating Balloons
+        const balloonContainer = document.getElementById("balloon-container");
+
+        function createBalloon() {
+            const balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+
+            const colors = ["#ff6bcb", "#feca57", "#48dbfb", "#1dd1a1", "#f368e0", "#ff9ff3"];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.setProperty("--color", color);
+
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.animationDuration = 8 + Math.random() * 6 + "s";
+
+            balloonContainer.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 14000);
+        }
+
+        setInterval(createBalloon, 600);
+    </script>
+</body>
+</html>
